@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Real Confidence From the Inside Out</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(44px, 10vw, 105px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 560px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Pillar Sections */
+        .pillar {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .pillar-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .pillar-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .pillar-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .pillar-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pillar-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .pillar-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .pillar h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .pillar p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .pillar strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .pillar em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Build Box */
+        .build-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .build-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .build-content {
+            padding: 20px 26px 26px;
+        }
+
+        .build-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .build-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .build-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .build-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Truth Box */
+        .truth-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .truth-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .truth-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .pillar-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>UNSHAKEABLE FOUNDATION</span>
+        </div>
+        <h1>BUILD REAL<br><span class="accent">CONFIDENCE<br>FROM THE<br>INSIDE OUT</span></h1>
+        <p class="hero-sub">Fake it till you make it doesn't work. Real confidence is built on actual evidence, consistent action, and genuine self-belief. These three pillars create unshakeable certainty.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>Most advice on confidence is backwards. They tell you to visualize success, repeat affirmations, or pretend you're confident until you feel it. This creates hollow arrogance that collapses under pressure. Real confidence isn't faked—it's built through tangible proof that you're capable, valuable, and worthy of respect. It comes from actually doing hard things and succeeding. From keeping promises to yourself. From evidence you can trust.</p>
+            <p>These three pillars create genuine confidence that radiates naturally because it's grounded in reality. You're not pretending—you're certain. Not because you convinced yourself with mantras, but because you've proven to yourself repeatedly that you can handle whatever comes. This is unshakeable confidence that women feel instantly, that can't be broken by rejection or failure, and that only grows stronger over time. This is how you build the real thing.</p>
+        </section>
+
+        <section class="pillar">
+            <div class="pillar-bg">01</div>
+            <div class="pillar-content">
+                <div class="pillar-header">
+                    <div class="pillar-num"><span>01</span></div>
+                    <span class="pillar-tag">PILLAR ONE</span>
+                </div>
+                <h2>BUILD COMPETENCE IN VALUABLE SKILLS</h2>
+                <p>Confidence without competence is delusion. Real confidence comes from knowing you're genuinely good at something that matters. When you've developed skills the world values—career expertise, physical strength, social intelligence, creative ability—you don't need to convince yourself you're capable. <strong>You have evidence. And evidence creates unshakeable belief.</strong></p>
+                <p>This means choosing skills deliberately and pursuing mastery relentlessly. Not dabbling—actually getting good enough that people recognize your competence. <em>Every time you accomplish something difficult, you bank proof of your capabilities. That proof becomes the foundation of authentic confidence.</em></p>
+                <p>Women sense competence immediately. They're attracted to men who are excellent at something—anything. Because competence signals you can handle challenges, learn, adapt, and win. Build skills. Master them. Watch confidence follow naturally.</p>
+                <div class="build-box">
+                    <h3>HOW TO BUILD THIS</h3>
+                    <div class="build-content">
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Choose 2-3 high-value skills to master: career-related, physical (fitness/sport), and social/creative.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Commit 5-10 hours weekly to deliberate practice. Not casual effort—focused improvement.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Set progressive benchmarks: lift X weight, earn Y promotion, complete Z project. Track progress.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Seek feedback ruthlessly. Find mentors, coaches, or peers who push you to improve faster.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Document wins: keep a list of accomplishments—promotions, PRs, completed projects, skills mastered.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Pursue mastery for years, not months. Real competence takes sustained effort—there are no shortcuts.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="truth-box">
+                    <h3>THE TRUTH ABOUT COMPETENCE</h3>
+                    <p>You cannot think your way to confidence. You build it through actual achievement. Every hard thing you accomplish proves you're capable. That proof accumulates into certainty. When you know you're genuinely good at valuable things, you don't need validation from anyone—especially women. You just know.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pillar">
+            <div class="pillar-bg">02</div>
+            <div class="pillar-content">
+                <div class="pillar-header">
+                    <div class="pillar-num"><span>02</span></div>
+                    <span class="pillar-tag">PILLAR TWO</span>
+                </div>
+                <h2>KEEP EVERY PROMISE YOU MAKE TO YOURSELF</h2>
+                <p>Confidence is self-trust. And self-trust comes from proving to yourself that you do what you say you'll do. When you commit to waking up at 5am and you do it—you trust yourself a little more. When you promise to train four times this week and you follow through—you trust yourself more. <strong>Every kept promise builds confidence. Every broken promise destroys it.</strong></p>
+                <p>Most men's confidence is low because they constantly lie to themselves. "I'll start Monday." "I'll do it tomorrow." "Just this once." <em>These broken promises erode self-trust until you fundamentally don't believe anything you tell yourself—including "I'm confident."</em></p>
+                <p>Start small. Make promises you can keep: train three times this week, no social media before noon, read 20 pages daily. Keep them religiously. Each kept promise is proof you're reliable—to yourself. That reliability becomes unshakeable confidence.</p>
+                <div class="build-box">
+                    <h3>HOW TO BUILD THIS</h3>
+                    <div class="build-content">
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Start with 3-5 small, non-negotiable daily commitments: wake time, training, no phone until X time.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Track completion daily. Use a simple checklist or journal. Seeing streaks builds momentum.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Never negotiate with yourself in the moment. Decide in advance, then execute without debate.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>If you break a promise, analyze why immediately. Adjust commitment to be achievable, then restart.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Gradually increase difficulty as consistency builds: more days training, harder wakeup times, bigger goals.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Celebrate kept promises. Acknowledge when you follow through—this reinforces self-trust consciously.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="truth-box">
+                    <h3>THE TRUTH ABOUT SELF-TRUST</h3>
+                    <p>You cannot be confident if you don't trust yourself. And you cannot trust yourself if you constantly break promises. Every time you do what you said you'd do, confidence grows. Every time you quit or make excuses, it shrinks. Build self-trust through consistent action—and confidence follows automatically.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pillar">
+            <div class="pillar-bg">03</div>
+            <div class="pillar-content">
+                <div class="pillar-header">
+                    <div class="pillar-num"><span>03</span></div>
+                    <span class="pillar-tag">PILLAR THREE</span>
+                </div>
+                <h2>FACE FEAR REPEATEDLY UNTIL IT LOSES POWER</h2>
+                <p>Confidence isn't the absence of fear—it's taking action despite fear so many times that fear stops controlling you. Every time you approach a woman despite nervousness, speak up despite anxiety, or take a risk despite uncertainty, you prove fear doesn't have to stop you. <strong>Repeated exposure to fear builds immunity. Eventually, what terrified you becomes routine.</strong></p>
+                <p>Avoidance kills confidence. Every time you avoid something scary, you reinforce that you can't handle it. <em>Confident men aren't fearless—they've just faced fear so many times they know they'll survive it. That knowledge creates courage.</em></p>
+                <p>Start deliberately putting yourself in uncomfortable situations. Approach women. Speak in meetings. Ask for raises. Take social risks. Do this weekly until discomfort becomes familiar. That familiarity is confidence—knowing you can handle whatever happens.</p>
+                <div class="build-box">
+                    <h3>HOW TO BUILD THIS</h3>
+                    <div class="build-content">
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Identify your specific fears: rejection, judgment, failure, confrontation. List them explicitly.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Create exposure hierarchy: rate fears 1-10, start with 4-6 difficulty, build to 10 over time.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Set weekly exposure targets: approach 3 women, speak up twice in meetings, ask one uncomfortable question.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>After each exposure, journal what happened. Notice: you survived. Fear predicted catastrophe—reality was fine.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Never avoid permanently. If you chicken out, try again tomorrow. Repeated exposure is non-negotiable.</p>
+                        </div>
+                        <div class="build-item">
+                            <div class="bullet">✓</div>
+                            <p>Celebrate courage, not outcomes. You approached and got rejected? That's a win—you faced fear.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="truth-box">
+                    <h3>THE TRUTH ABOUT FEAR</h3>
+                    <p>Fear never disappears completely. But it loses its grip when you prove repeatedly that you can handle what you're afraid of. Confident men aren't immune to fear—they just know fear is lying about the consequences. Face it enough times and you'll know too. That's when confidence becomes permanent.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Three pillars that build real confidence from the inside out. Build competence in valuable skills—master things that matter, accumulate proof of capability, bank evidence of your worth. Keep every promise you make to yourself—build self-trust through consistent action, eliminate self-deception, prove you're reliable. Face fear repeatedly until it loses power—expose yourself to discomfort weekly, survive what terrifies you, build immunity through repetition. These aren't mental tricks. They're actual confidence-building actions that create unshakeable certainty. Do the work and confidence becomes inevitable.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Become the Confident Man Women Pursue?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—master the complete system that transforms you into the high-value man who attracts effortlessly.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
